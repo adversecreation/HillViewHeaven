@@ -3,9 +3,9 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const links = [
-  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://www.google.com/maps/search/Hill+View+Heaven'],
-  ['WhatsApp', 'WhatsApp', import.meta.env.VITE_WHATSAPP_URL || 'https://wa.me/?text=Hill%20View%20Heaven'],
-  ['Instagram', 'Instagram', import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/explore/search/keyword/?q=Hill%20View%20Heaven']
+  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://search.google.com/local/writereview?placeid=ChIJobxoawBnfDkRmHR0wIx1h8I'],
+  ['WhatsApp', 'WhatsApp', import.meta.env.VITE_WHATSAPP_URL || 'https://wa.me/919755595492'],
+  ['Instagram', 'Instagram', import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/hillviewheaven_bhopal?knvt=MTZsMjk3Z2Z5Y3k5ZA==']
 ];
 
 function Festoon({ left, right, height, sag, count }) {
