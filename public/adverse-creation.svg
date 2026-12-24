@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 65">
+  <g fill="#fff" font-family="Arial, sans-serif">
+    <text x="4" y="41" font-weight="900" font-size="49" textLength="181" lengthAdjust="spacingAndGlyphs" stroke="#fff" stroke-width="2" stroke-linejoin="round">Adverse</text>
+    <text x="46" y="60" font-size="12" letter-spacing="5">CREATION</text>
+  </g>
+  <circle cx="194" cy="36" r="6" fill="#ff171b"/>
+</svg>

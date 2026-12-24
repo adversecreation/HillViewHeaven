@@ -1,0 +1,99 @@
+* { box-sizing:border-box }
+body { margin:0; background:#00291b; color:#ffebbf; font-family:Georgia,serif }
+main {
+  min-height:100svh; overflow:hidden; position:relative; display:grid; place-items:center;
+  background:radial-gradient(ellipse at 65% 40%,#09452d,#032e1e 56%,#001f15);
+}
+.scene { position:relative; width:min(100vw,132svh,1250px); height:max(100svh,600px) }
+header {
+  position:absolute; left:3%; top:9%; width:50%; text-align:center;
+  filter:drop-shadow(0 6px 5px #00180e); animation:reveal .2s both;
+}
+header svg { width:77%; display:block; margin:0 auto -3%; fill:none; stroke:#eac179; stroke-width:3; stroke-linecap:round }
+h1 { margin:0; font-style:italic; font-weight:500 }
+h1 {
+  font-size:clamp(60px,min(10vw,12svh),126px); line-height:.91; letter-spacing:-.065em;
+  background:linear-gradient(165deg,#fff9df 14%,#efd39d 39%,#fff4d2 55%,#d6a65f 93%);
+  background-clip:text; color:transparent;
+}
+.terrace {
+  position:absolute; right:-3%; bottom:7%; width:min(51%,57svh); aspect-ratio:2/3;
+  animation:reveal .24s both;
+}
+.terrace img,.lights { width:100%; height:100%; position:absolute; inset:0 }
+.canopy {
+  mask-image:linear-gradient(black 0 55%,transparent 95%);
+  clip-path:polygon(0 0,100% 0,100% 15%,40% 28%,32% 32%,0 25%);
+  transform-origin:70% 29%; animation:breeze 2.4s ease-in-out infinite alternate;
+}
+.strand { animation:swing 1.65s ease-in-out infinite alternate }
+.lights circle { fill:#fff3ab; filter:drop-shadow(0 0 3px #ffad0a) drop-shadow(0 0 7px #ff8400); animation:glow 1.8s ease-in-out infinite alternate }
+section {
+  position:absolute; left:28%; translate:-50% 0; top:49%; text-align:center;
+  animation:reveal .2s both;
+}
+nav { width:clamp(235px,25vw,310px); display:grid; gap:13px }
+nav a {
+  display:grid; grid-template-columns:22px 1fr; align-items:center; text-align:left; gap:15px;
+  background:linear-gradient(120deg,#fff1d0,#eac789); color:#072f20; border-radius:40px;
+  font:600 clamp(16px,1.5vw,19px) Arial,sans-serif; padding:15px 24px;
+  box-shadow:0 5px 14px #001b1259; text-decoration:none;
+}
+nav a:hover { background:#fff8df }
+a:focus-visible { outline:3px solid white; outline-offset:4px }
+.credit { position:absolute; bottom:max(13px,env(safe-area-inset-bottom)); right:4%; padding:5px; filter:drop-shadow(0 2px 4px #00180f) }
+.credit img { width:clamp(100px,12vw,148px); display:block }
+@keyframes reveal { from { opacity:0; visibility:hidden; transform:translateY(14px) } to { opacity:1; visibility:visible } }
+@keyframes breeze { from { transform:rotate(-3deg) } to { transform:rotate(3.6deg) } }
+@keyframes swing { from { transform:scaleY(.84) skewX(-12deg) } to { transform:scaleY(1.14) skewX(12deg) } }
+@keyframes glow { from { opacity:.24 } to { opacity:.95 } }
+@media(max-aspect-ratio: 9/10) {
+  header { top:5%; left:5%; width:90%; z-index:1 }
+  h1 { font-size:min(18vw,11svh) }
+  .terrace { right:-12%; bottom:8%; width:min(72vw,45svh) }
+  section { top:34%; left:5%; translate:none }
+  nav { width:44vw; gap:10px }
+  nav a { padding:13px 3vw; gap:1.7vw; font-size:clamp(12px,3.4vw,18px); grid-template-columns:5vw 1fr }
+  nav svg { width:5vw; height:5vw }
+}
+@media(prefers-reduced-motion:reduce) { *, .lights circle { animation:none !important } }
+
+.stage {
+  width:min(87vw,110svh,900px);
+  aspect-ratio:3/2;
+  position:relative;
+  container-type:inline-size;
+  visibility:hidden;
+}
+.stage.ready { visibility:visible; animation:exitScene .14s 2.36s both }
+.lawn { position:absolute; width:116%; height:47%; left:-8%; top:59% }
+.cafe { position:absolute; inset:0; transform-origin:50% 83% }
+.cafe img { width:100%; display:block }
+.cafe strong {
+  position:absolute; top:51.5%; left:56.7%;
+  transform:translate(-50%,-50%) rotate(2.6deg);
+  white-space:nowrap; font:italic bold 4cqw Georgia,serif;
+  color:#ffedba; text-shadow:0 0 9px #ffcb5480;
+}
+.ready .cafe { animation:land 1.24s .92s both }
+.ready strong { animation:signOn .24s 2.11s both }
+@keyframes land {
+  0% { transform:translateY(-115svh); animation-timing-function:ease-in }
+  74% { transform:translateY(0) scaleY(.98); animation-timing-function:ease-out }
+  86% { transform:translateY(-1.4%) }
+  100% { transform:none }
+}
+@keyframes signOn { from { opacity:0; letter-spacing:.07em } }
+@keyframes exitScene { to { opacity:0 } }
+.tree { position:absolute; inset:0; width:100%; transform-origin:50% 83% }
+.ready .tree { animation:land .8s .06s both }
+.left-tree { clip-path:polygon(0 0,20% 0,20% 29%,21.5% 34%,22% 43%,19% 52%,15% 55%,15% 75%,18% 84%,0 84%) }
+.right-tree { clip-path:polygon(100% 0,80% 0,79% 30%,80% 44%,84% 52%,83% 76%,82% 84%,100% 84%) }
+.cafe img { clip-path:polygon(19.9% 0,80.1% 0,79.1% 30%,80.1% 44%,84.1% 52%,83.1% 76%,82.1% 84%,82.1% 100%,17.9% 100%,17.9% 84%,14.9% 75%,14.9% 55%,18.9% 52%,21.9% 43%,21.4% 34%,19.9% 29%) }
+.strand + .strand { animation-delay:-1.2s; animation-duration:2s }
+.bulb { animation:pendulum 1.1s ease-in-out infinite alternate }
+@keyframes pendulum { from { transform:rotate(-24deg) } to { transform:rotate(24deg) } }
+.terrace > img:first-child {
+  mask-image:linear-gradient(165deg,transparent 0 17%,black 24%);
+}
+@media(prefers-reduced-motion:reduce) { .terrace > img:first-child { mask-image:none } }
